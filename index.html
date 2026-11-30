@@ -222,6 +222,7 @@ function fmtDec(n,dec=2){
   return parseFloat(n).toFixed(dec).replace('.',',');
 }
 function pct(a,b){return b?((a-b)/Math.abs(b)*100).toFixed(1).replace('.',','):null;}
+function num(v){return v==null?null:parseFloat(String(v).replace(',','.'));}
 function badge(d,neu=false){
   if(d===null)return '';
   const n=parseFloat(d);
@@ -284,8 +285,8 @@ function renderAll(){
   function setAcum(id,v26,vRef,yr){document.getElementById(id).innerHTML=`${badge(pct(v26,vRef))}<span class="kpi-year">vs 20${yr} (${fmt(vRef)})</span>`;}
   setAcum('aT26',at27,at26,26);setAcum('aT25',at27,at25,25);
   setAcum('aL26',al27,al26,26);setAcum('aL25',al27,al25,25);
-  document.getElementById('aCD26').innerHTML=`<span class="badge badge-neu">${pct(ac27,ac26)>0?'+':''}${pct(ac27,ac26)}%</span><span class="kpi-year">vs 2026 (${fmt(ac26)})</span>`;
-  document.getElementById('aCD25').innerHTML=`<span class="badge badge-neu">${pct(ac27,ac25)>0?'+':''}${pct(ac27,ac25)}%</span><span class="kpi-year">vs 2025 (${fmt(ac25)})</span>`;
+  document.getElementById('aCD26').innerHTML=`<span class="badge badge-neu">${num(pct(ac27,ac26))>0?'+':''}${pct(ac27,ac26)}%</span><span class="kpi-year">vs 2026 (${fmt(ac26)})</span>`;
+  document.getElementById('aCD25').innerHTML=`<span class="badge badge-neu">${num(pct(ac27,ac25))>0?'+':''}${pct(ac27,ac25)}%</span><span class="kpi-year">vs 2025 (${fmt(ac25)})</span>`;
   document.getElementById('aR26').innerHTML=`<span class="badge badge-neu">2026: ${al26&&at26?fmtDec(al26/at26):'—'}</span>`;
   document.getElementById('aR25').innerHTML=`<span class="badge badge-neu">2025: ${al25&&at25?fmtDec(al25/at25):'—'}</span>`;
 
@@ -295,7 +296,7 @@ function renderAll(){
     const mud=MUDANZA.includes(s)&&yr===25;
     document.getElementById(id).innerHTML=mud
       ?`<span class="badge badge-neu">2025: mudanza (${fmt(vRef)})</span>`
-      :`<span class="badge badge-neu">${pct(v26,vRef)>0?'+':''}${pct(v26,vRef)}%</span><span class="kpi-year">vs 20${yr} (${fmt(vRef)})</span>`;
+      :`<span class="badge badge-neu">${num(pct(v26,vRef))>0?'+':''}${pct(v26,vRef)}%</span><span class="kpi-year">vs 20${yr} (${fmt(vRef)})</span>`;
   }
   setCD('cdR26',v27c,v26c,26);setCD('cdR25',v27c,v25c,25);
   const pCD=v27l?(v27c/v27l*100).toFixed(1).replace('.',','):'—';
@@ -310,16 +311,16 @@ function renderAll(){
   const tb=document.getElementById('detTbl');tb.innerHTML='';
   for(let ss=Math.max(1,s-4);ss<=s;ss++){
     const ii=ss-1;
-    const dl=pct(l27[ii],l26[ii]),dc=pct(cd27[ii],cd26[ii]);
+    const dt=pct(t27[ii],t26[ii]),dl=pct(l27[ii],l26[ii]),dc=pct(cd27[ii],cd26[ii]);
     tb.innerHTML+=`<tr class="${ss===s?'cur':''}">
       <td>S${ss}${ss===s?' ★':''}</td>
       <td style="font-size:11px;color:var(--text3)">${weekDates[ii]}</td>
       <td>${fmt(t27[ii])}</td><td>${fmt(t26[ii])}</td><td>${fmt(t25[ii])}</td>
-      <td class="${dl>0?'up':'dn'}">${dl!=null?(dl>0?'+':'')+dl+'%':'—'}</td>
+      <td class="${dt!=null&&num(dt)>0?'up':'dn'}">${dt!=null?(num(dt)>0?'+':'')+dt+'%':'—'}</td>
       <td>${fmt(l27[ii])}</td><td>${fmt(l26[ii])}</td><td>${fmt(l25[ii])}</td>
-      <td class="${dl!=null&&dl>0?'up':'dn'}">${dl!=null?(dl>0?'+':'')+dl+'%':'—'}</td>
+      <td class="${dl!=null&&num(dl)>0?'up':'dn'}">${dl!=null?(num(dl)>0?'+':'')+dl+'%':'—'}</td>
       <td>${fmt(cd27[ii])}</td><td>${fmt(cd26[ii])}</td>
-      <td style="color:var(--text2)">${dc!=null?(dc>0?'+':'')+dc+'%':'—'}</td>
+      <td style="color:var(--text2)">${dc!=null?(num(dc)>0?'+':'')+dc+'%':'—'}</td>
     </tr>`;
   }
 
